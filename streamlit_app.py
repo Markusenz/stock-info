@@ -4,6 +4,15 @@ import yfinance as yf
 import pandas as pd
 import altair as alt
 
+
+
+
+@st.cache_resource
+def initialization_function():
+    display_info()
+    return 
+
+
 # Streamlit app details
 st.set_page_config(page_title="Financial Analysis", layout="wide")
 with st.sidebar:
@@ -37,8 +46,8 @@ def get_same_or_next_trading_day(df, date):
         return date
     return get_next_trading_day(df, date)
 
-# If Submit button is clicked
-if submit:
+
+def display_info():
     if not ticker.strip():
         st.error("Please provide a valid stock ticker.")
     else:
@@ -177,5 +186,22 @@ if submit:
 
                     st.altair_chart(chart, use_container_width=True)
 
+       
         except Exception as e:
-            st.exception(f"An error occurred: {e}")
+                        st.exception(f"An error occurred: {e}")
+
+  
+
+# If Submit button is clicked
+if submit:
+  display_info()
+
+# Damit Daten bereits nach dem Laden der Seite geladen und angezeigt werden:
+def main():    
+    if 'initialized' not in st.session_state or not st.session_state.initialized:
+        display_info()
+        st.session_state.initialized = True  # Mark initialization as done to avoid re-running
+
+
+if __name__ == "__main__":
+    main()
